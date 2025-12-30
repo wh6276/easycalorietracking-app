@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Easy Calorie Tracking - AI-Powered Nutrition for iPhone</title>
+    <meta name="description" content="Track calories effortlessly with AI food recognition, HealthKit sync, and smart meal planning. Your personal nutrition companion.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+        
+        /* Animated gradient background */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 30%, rgba(102, 126, 234, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 70%, rgba(118, 75, 162, 0.15) 0%, transparent 50%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+        }
+        
+        .app-icon {
+            width: 140px;
+            height: 140px;
+            border-radius: 32px;
+            margin-bottom: 32px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #fff 0%, #a8b4ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero .tagline {
+            font-size: clamp(1.1rem, 3vw, 1.4rem);
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+        
+        .app-store-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: #fff;
+            color: #000;
+            padding: 16px 32px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 10px 40px rgba(255,255,255,0.2);
+        }
+        
+        .app-store-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 50px rgba(255,255,255,0.3);
+        }
+        
+        .app-store-btn svg {
+            width: 28px;
+            height: 28px;
+        }
+        
+        .coming-soon {
+            margin-top: 16px;
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.5);
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 100px 20px;
+            background: linear-gradient(180deg, #0f3460 0%, #1a1a2e 100%);
+        }
+        
+        .features-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .features h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            font-weight: 700;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 32px;
+            transition: transform 0.3s, background 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.08);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        
+        .feature-card p {
+            color: rgba(255,255,255,0.6);
+            line-height: 1.6;
+        }
+        
+        /* Screenshots Section */
+        .screenshots {
+            padding: 100px 20px;
+            background: #1a1a2e;
+            text-align: center;
+        }
+        
+        .screenshots h2 {
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            font-weight: 700;
+        }
+        
+        .screenshot-scroll {
+            display: flex;
+            gap: 24px;
+            overflow-x: auto;
+            padding: 20px;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .screenshot-placeholder {
+            flex-shrink: 0;
+            width: 220px;
+            height: 440px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            scroll-snap-align: center;
+        }
+        
+        /* Benefits Section */
+        .benefits {
+            padding: 100px 20px;
+            background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+        }
+        
+        .benefits-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .benefits h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .benefits .subtitle {
+            color: rgba(255,255,255,0.6);
+            font-size: 1.2rem;
+            margin-bottom: 50px;
+        }
+        
+        .benefit-list {
+            display: grid;
+            gap: 20px;
+            text-align: left;
+        }
+        
+        .benefit-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 24px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .benefit-item .check {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1rem;
+        }
+        
+        .benefit-item h4 {
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+        }
+        
+        .benefit-item p {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.95rem;
+        }
+        
+        /* CTA Section */
+        .cta {
+            padding: 100px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+        
+        .cta p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 40px;
+        }
+        
+        .cta .app-store-btn {
+            background: #000;
+            color: #fff;
+        }
+        
+        /* Footer */
+        footer {
+            padding: 40px 20px;
+            background: #0a0a14;
+            text-align: center;
+        }
+        
+        footer p {
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 12px;
+        }
+        
+        footer a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            margin: 0 12px;
+        }
+        
+        footer a:hover {
+            color: #fff;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .screenshot-placeholder {
+                width: 180px;
+                height: 360px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <img src="https://raw.githubusercontent.com/wh6276/EasyCalorieTracking/main/CalorieTracker/CalorieTracker/Assets.xcassets/AppIcon.appiconset/180.png" alt="Easy Calorie Tracking" class="app-icon">
+            <h1>Easy Calorie Tracking</h1>
+            <p class="tagline">AI-powered nutrition tracking that actually works. Snap a photo, scan a barcode, or search — tracking calories has never been this simple.</p>
+            <a href="#" class="app-store-btn">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.09997 22C7.78997 22.05 6.79997 20.68 5.95997 19.47C4.24997 17 2.93997 12.45 4.69997 9.39C5.56997 7.87 7.12997 6.91 8.81997 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/>
+                </svg>
+                Download on App Store
+            </a>
+            <p class="coming-soon">Available now for iPhone</p>
+        </div>
+    </section>
+    
+    <!-- Features Section -->
+    <section class="features">
+        <div class="features-container">
+            <h2>Powerful Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📸</div>
+                    <h3>AI Food Scanner</h3>
+                    <p>Snap a photo of your meal and let our AI instantly identify foods and estimate calories. No more tedious manual entry.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Barcode Scanner</h3>
+                    <p>Scan packaged foods for instant, accurate nutrition data from our comprehensive database.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">❤️</div>
+                    <h3>HealthKit Sync</h3>
+                    <p>Automatically syncs with Apple Health. Your activity adjusts your daily calorie goals in real-time.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏦</div>
+                    <h3>Calorie Banking</h3>
+                    <p>Flexible dieting made easy. Bank unused calories for later or balance out bigger meals.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💪</div>
+                    <h3>Readiness Score</h3>
+                    <p>Know when to push hard or rest. Analyzes your HRV, sleep, and recovery to optimize your training.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">☁️</div>
+                    <h3>iCloud Sync</h3>
+                    <p>Your data syncs seamlessly across all your devices. Start on your iPhone, check anywhere.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- App Preview -->
+    <section class="screenshots">
+        <h2>Beautiful & Intuitive</h2>
+        <div class="screenshot-scroll">
+            <div class="screenshot-placeholder">📊</div>
+            <div class="screenshot-placeholder">🍽️</div>
+            <div class="screenshot-placeholder">📈</div>
+            <div class="screenshot-placeholder">⚡</div>
+        </div>
+    </section>
+    
+    <!-- Benefits Section -->
+    <section class="benefits">
+        <div class="benefits-container">
+            <h2>Why Easy Calorie Tracking?</h2>
+            <p class="subtitle">Built for real life, not perfect diets</p>
+            
+            <div class="benefit-list">
+                <div class="benefit-item">
+                    <div class="check">✓</div>
+                    <div>
+                        <h4>No Subscription Required</h4>
+                        <p>One-time purchase. All features included. No hidden fees or premium tiers.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="check">✓</div>
+                    <div>
+                        <h4>Privacy First</h4>
+                        <p>Your data stays on your device and in your personal iCloud. We never sell your information.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="check">✓</div>
+                    <div>
+                        <h4>Works Offline</h4>
+                        <p>Log your meals even without internet. Everything syncs when you're back online.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="check">✓</div>
+                    <div>
+                        <h4>Smart Defaults</h4>
+                        <p>Copy yesterday's meals, access recent foods instantly, and let the app remember your favorites.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="cta">
+        <h2>Start Your Journey Today</h2>
+        <p>Join thousands tracking smarter, not harder.</p>
+        <a href="#" class="app-store-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.09997 22C7.78997 22.05 6.79997 20.68 5.95997 19.47C4.24997 17 2.93997 12.45 4.69997 9.39C5.56997 7.87 7.12997 6.91 8.81997 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/>
+            </svg>
+            Download Free
+        </a>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 Easy Calorie Tracking. All rights reserved.</p>
+        <p>
+            <a href="https://wh6276.github.io/easycalorietracking-support/">Support</a>
+            <a href="https://github.com/wh6276/EasyCalorieTracking">GitHub</a>
+        </p>
+    </footer>
+</body>
+</html>
+
